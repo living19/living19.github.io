@@ -21,7 +21,7 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
         button {
-            background: #ff6b00;
+            background: #25D366;
             color: white;
             border: none;
             padding: 15px 30px;
@@ -29,26 +29,23 @@
             border-radius: 50px;
             cursor: pointer;
             margin: 10px;
-            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
-        button:hover {
-            background: #ff8c00;
-            transform: scale(1.05);
+        #progressBar {
+            width: 100%;
+            background: #333;
+            border-radius: 10px;
+            margin: 20px 0;
         }
-        #shareLink {
-            width: 80%;
-            padding: 10px;
-            margin: 15px auto;
-            border: 2px dashed #ccc;
-            background: rgba(255,255,255,0.1);
-            color: white;
-            text-align: center;
-            display: block;
-        }
-        .disclaimer {
-            font-size: 10px;
-            opacity: 0.7;
-            margin-top: 30px;
+        #progress {
+            height: 20px;
+            background: #4CAF50;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s;
         }
         .gift-box {
             width: 100px;
@@ -65,18 +62,7 @@
         .hidden {
             display: none;
         }
-        #shareCount {
-            font-weight: bold;
-            color: #ffcc00;
-        }
-        #whatsappButton {
-            background: #25D366;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        #whatsappButton img {
+        #whatsappIcon {
             width: 24px;
             height: 24px;
         }
@@ -86,23 +72,28 @@
     <!-- STEP 1: SHARE PAGE -->
     <div class="container" id="sharePage">
         <h1>🔓 SHARE TO UNLOCK!</h1>
-        <p>Share with <b><span id="shareCount">20</span> friends</b> on WhatsApp to claim:</p>
-        <input type="text" id="shareLink" value="https://livingpeace19.github.io" readonly>
-        <button id="whatsappButton" onclick="shareOnWhatsApp()">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-            SHARE ON WHATSAPP
+        <p>Share with <b><span id="remainingShares">20</span> friends</b> to claim:</p>
+        
+        <div id="progressBar">
+            <div id="progress"></div>
+        </div>
+        
+        <p id="progressText">0/20 (0%) completed</p>
+        
+        <button onclick="shareOnWhatsApp()">
+            <img id="whatsappIcon" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            SHARE NOW
         </button>
-        <p class="disclaimer">No purchase necessary. Void where prohibited.</p>
     </div>
 
-    <!-- STEP 2: GIFT BOX SELECTION -->
+    <!-- STEP 2: GIFT SELECTION -->
     <div class="container hidden" id="giftPage">
-        <h1>🎁 CHOOSE YOUR GIFT BOX!</h1>
+        <h1>🎁 CHOOSE YOUR GIFT!</h1>
         <p>Select 1 box to reveal your prize:</p>
-        <div class="gift-box" onclick="revealPrize(1)">1</div>
-        <div class="gift-box" onclick="revealPrize(2)">2</div>
-        <div class="gift-box" onclick="revealPrize(3)">3</div>
-        <div class="gift-box" onclick="revealPrize(4)">4</div>
+        <div class="gift-box" onclick="selectGift(1)">1</div>
+        <div class="gift-box" onclick="selectGift(2)">2</div>
+        <div class="gift-box" onclick="selectGift(3)">3</div>
+        <div class="gift-box" onclick="selectGift(4)">4</div>
     </div>
 
     <!-- STEP 3: PRIZE REVEAL -->
@@ -110,47 +101,71 @@
         <h1>🎉 CONGRATULATIONS!</h1>
         <p>You won:</p>
         <h2>1 MONTH NETFLIX PREMIUM</h2>
-        <p id="prizeCode">Code: NFX-<span id="randomCode">A7B9C2D4</span></p>
-        <button onclick="window.location.href='gotcha.html'">CLAIM YOUR PRIZE</button>
+        <p>Code: <span id="rewardCode">NFX-XXXX-XXXX</span></p>
+        
+        <!-- Adsterra Ad (Replace with your code) -->
+        <div id="adContainer">
+            <script>
+                // Your Adsterra popup code here
+            </script>
+        </div>
     </div>
 
     <script>
-        let sharesNeeded = 20;
-        let currentShares = 0;
-        const shareMessage = "🎉 I just claimed a FREE Netflix subscription! You can get yours too:\nhttps:living19.github.io";
+        // Track shares in localStorage
+        let sharesCompleted = localStorage.getItem('sharesCompleted') || 0;
+        const totalSharesRequired = 20;
+        const shareMessage = "🎉 Claim your FREE Netflix subscription! 🍿\n\nShare with 5 friends to unlock:\nhttps://livingpeace19.github.io";
+
+        // Initialize progress
+        updateProgress();
 
         function shareOnWhatsApp() {
             // Open WhatsApp share dialog
             window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
             
-            // Count the share (in real life this would need backend verification)
-            currentShares++;
-            document.getElementById("shareCount").textContent = sharesNeeded - currentShares;
+            // Count this share (in real app, verify via backend)
+            sharesCompleted = Math.min(sharesCompleted + 5, totalSharesRequired);
+            localStorage.setItem('sharesCompleted', sharesCompleted);
             
-            // Check if enough shares
-            if (currentShares >= sharesNeeded) {
+            updateProgress();
+            
+            // If completed, show gift selection
+            if (sharesCompleted >= totalSharesRequired) {
                 setTimeout(() => {
-                    document.getElementById("sharePage").classList.add("hidden");
-                    document.getElementById("giftPage").classList.remove("hidden");
-                }, 1500);
-            } else {
-                alert(`Shared successfully! ${sharesNeeded - currentShares} more shares needed.`);
+                    document.getElementById('sharePage').classList.add('hidden');
+                    document.getElementById('giftPage').classList.remove('hidden');
+                }, 1000);
             }
         }
 
-        function revealPrize(boxNumber) {
-            document.getElementById("giftPage").classList.add("hidden");
+        function updateProgress() {
+            const percent = (sharesCompleted / totalSharesRequired) * 100;
+            document.getElementById('progress').style.width = `${percent}%`;
+            document.getElementById('remainingShares').textContent = totalSharesRequired - sharesCompleted;
+            document.getElementById('progressText').textContent = 
+                `${sharesCompleted}/${totalSharesRequired} (${Math.round(percent)}%) completed`;
+        }
+
+        function selectGift(boxNumber) {
+            document.getElementById('giftPage').classList.add('hidden');
             
-            // Generate random code
-            const randomChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let code = '';
-            for (let i = 0; i < 8; i++) {
-                code += randomChars.charAt(Math.floor(Math.random() * randomChars.length));
-            }
-            document.getElementById("randomCode").textContent = code;
+            // Generate fake reward code
+            const code = `NFX-${Math.random().toString(36).substr(2, 4).toUpperCase()}-${Math.random().toString(36).substr(2, 4).toUpperCase()}`;
+            document.getElementById('rewardCode').textContent = code;
             
-            document.getElementById("prizePage").classList.remove("hidden");
+            // Show prize page
+            document.getElementById('prizePage').classList.remove('hidden');
+            
+            // Trigger ads after delay
+            setTimeout(showMonetization, 2000);
+        }
+
+        function showMonetization() {
+            // Replace with your Adsterra/PropellerAds code
+            alert('Ad would show here in live version');
+            // Example: window.location.href = "https://your-adsterra-popup-link.com";
         }
     </script>
 </body>
-</html>                                                                                                                                   
+</html>
