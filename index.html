@@ -91,7 +91,7 @@
         <h1>🎁 CHOOSE YOUR GIFT!</h1>
         <p>Select 1 box to reveal your prize:</p>
         <div class="gift-box" onclick="selectGift(1)">1</div>
-        <div class="gift-box" onclick="selectGift(2)">2</div>
+        <div class="gift-box" onclick="selectGift(2)">2</div>                                                              
         <div class="gift-box" onclick="selectGift(3)">3</div>
         <div class="gift-box" onclick="selectGift(4)">4</div>
     </div>
@@ -115,7 +115,7 @@
         // Track shares in localStorage
         let sharesCompleted = localStorage.getItem('sharesCompleted') || 0;
         const totalSharesRequired = 20;
-        const shareMessage = "🎉 Claim your FREE Netflix subscription! 🍿\n\nShare with 5 friends to unlock:\nhttps://livingpeace19.github.io";
+        const shareMessage = "🎉claim laptop with multiple choice! 🍿\n\nShare with 15 friends to unlock:\nhttps://livingpeace19.github.io";
 
         // Initialize progress
         updateProgress();
@@ -125,7 +125,7 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
             
             // Count this share (in real app, verify via backend)
-            sharesCompleted = Math.min(sharesCompleted + 5, totalSharesRequired);
+            sharesCompleted = Math.min(sharesCompleted + 15, totalSharesRequired);
             localStorage.setItem('sharesCompleted', sharesCompleted);
             
             updateProgress();
@@ -163,9 +163,9 @@
 
         function showMonetization() {
             // Replace with your Adsterra/PropellerAds code
-            alert('Ad would show here in live version');
+            alert('Ads would show here in live version');
             // Example: window.location.href = "https://your-adsterra-popup-link.com";
         }
     </script>
 </body>
-</html>
+<html
