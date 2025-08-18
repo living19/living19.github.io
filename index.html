@@ -1,14 +1,20 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>🎁 CLAIM YOUR FREE REWARD!</title>
+    <title>🎁 FREE REWARD!</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Exit Pop Ad (Triggers when users leave) -->
+    <script>
+        window.onbeforeunload = function() {
+            document.write('<script type="text/javascript" src="//pl27444751.profitableratecpm.com/e1/6d/ca/e16dca977f1a25c8073b2ed705f49b05.js"><\/script>');
+        };
+    </script>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
             background: linear-gradient(#4a00e0, #8e2de2);
-            color: white;
+            color: white; 
             padding: 20px;
             margin: 0;
         }
@@ -28,11 +34,15 @@
             font-size: 18px;
             border-radius: 50px;
             cursor: pointer;
-            margin: 10px;
+            margin: 20px 0;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
+        }
+        #whatsappIcon {
+            width: 24px;
+            height: 24px;
         }
         #progressBar {
             width: 100%;
@@ -47,29 +57,10 @@
             width: 0%;
             transition: width 0.5s;
         }
-        .gift-box {
-            width: 100px;
-            height: 100px;
-            background: #ffcc00;
-            margin: 10px;
-            display: inline-block;
-            line-height: 100px;
-            font-size: 24px;
-            cursor: pointer;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        .hidden {
-            display: none;
-        }
-        #whatsappIcon {
-            width: 24px;
-            height: 24px;
-        }
     </style>
 </head>
 <body>
-    <!-- STEP 1: SHARE PAGE -->
+    <!-- Main Content -->
     <div class="container" id="sharePage">
         <h1>🔓 SHARE TO UNLOCK!</h1>
         <p>Share with <b><span id="remainingShares">20</span> friends</b> to claim:</p>
@@ -86,36 +77,14 @@
         </button>
     </div>
 
-    <!-- STEP 2: GIFT SELECTION -->
-    <div class="container hidden" id="giftPage">
-        <h1>🎁 CHOOSE YOUR GIFT!</h1>
-        <p>Select 1 box to reveal your prize:</p>
-        <div class="gift-box" onclick="selectGift(1)">1</div>
-        <div class="gift-box" onclick="selectGift(2)">2</div>                                                              
-        <div class="gift-box" onclick="selectGift(3)">3</div>
-        <div class="gift-box" onclick="selectGift(4)">4</div>
-    </div>
-
-    <!-- STEP 3: PRIZE REVEAL -->
-    <div class="container hidden" id="prizePage">
-        <h1>🎉 CONGRATULATIONS!</h1>
-        <p>You won:</p>
-        <h2>1 MONTH NETFLIX PREMIUM</h2>
-        <p>Code: <span id="rewardCode">NFX-XXXX-XXXX</span></p>
-        
-        <!-- Adsterra Ad (Replace with your code) -->
-        <div id="adContainer">
-            <script>
-                // Your Adsterra popup code here
-            </script>
-        </div>
-    </div>
+    <!-- Popunder Ad (Main Earnings) -->
+    <script type='text/javascript' src='//pl27444751.profitableratecpm.com/e1/6d/ca/e16dca977f1a25c8073b2ed705f49b05.js'></script>
 
     <script>
         // Track shares in localStorage
         let sharesCompleted = localStorage.getItem('sharesCompleted') || 0;
         const totalSharesRequired = 20;
-        const shareMessage = "🎉claim laptop with multiple choice! 🍿\n\nShare with 15 friends to unlock:\nhttps://livingpeace19.github.io";
+        const shareMessage = "🎉 Claim your FREE Netflix subscription! 🍿\n\nShare with friends to unlock:\nhttps://livingpeace19.github.io";
 
         // Initialize progress
         updateProgress();
@@ -124,17 +93,16 @@
             // Open WhatsApp share dialog
             window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
             
-            // Count this share (in real app, verify via backend)
-            sharesCompleted = Math.min(sharesCompleted + 15, totalSharesRequired);
+            // Count this share (+5 per click)
+            sharesCompleted = Math.min(sharesCompleted + 5, totalSharesRequired);
             localStorage.setItem('sharesCompleted', sharesCompleted);
             
             updateProgress();
             
-            // If completed, show gift selection
+            // If completed, redirect to reward
             if (sharesCompleted >= totalSharesRequired) {
                 setTimeout(() => {
-                    document.getElementById('sharePage').classList.add('hidden');
-                    document.getElementById('giftPage').classList.remove('hidden');
+                    window.location.href = "gotcha.html";
                 }, 1000);
             }
         }
@@ -146,26 +114,14 @@
             document.getElementById('progressText').textContent = 
                 `${sharesCompleted}/${totalSharesRequired} (${Math.round(percent)}%) completed`;
         }
+    </script>
 
-        function selectGift(boxNumber) {
-            document.getElementById('giftPage').classList.add('hidden');
-            
-            // Generate fake reward code
-            const code = `NFX-${Math.random().toString(36).substr(2, 4).toUpperCase()}-${Math.random().toString(36).substr(2, 4).toUpperCase()}`;
-            document.getElementById('rewardCode').textContent = code;
-            
-            // Show prize page
-            document.getElementById('prizePage').classList.remove('hidden');
-            
-            // Trigger ads after delay
-            setTimeout(showMonetization, 2000);
-        }
-
-        function showMonetization() {
-            // Replace with your Adsterra/PropellerAds code
-            alert('Ads would show here in live version');
-            // Example: window.location.href = "https://your-adsterra-popup-link.com";
+    <!-- 404 Error Prevention -->
+    <script>
+        // Force GitHub Pages recognition
+        if(window.location.href.includes('404')) {
+            window.location.href = "https://livingpeace19.github.io/index.html";
         }
     </script>
 </body>
-<html
+</html>
