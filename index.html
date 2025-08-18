@@ -1,32 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>🎁 FREE REWARD!</title>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Exit Pop Ad (Triggers when users leave) -->
+    <title>🎁 Claim Your Free Reward!</title>
+    <!-- Adsterra Exit Ad -->
     <script>
         window.onbeforeunload = function() {
             document.write('<script type="text/javascript" src="//pl27444751.profitableratecpm.com/e1/6d/ca/e16dca977f1a25c8073b2ed705f49b05.js"><\/script>');
         };
     </script>
     <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            text-align: center; 
-            background: linear-gradient(#4a00e0, #8e2de2);
-            color: white; 
-            padding: 20px;
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #6e48aa 0%, #9d50bb 100%);
+            color: white;
             margin: 0;
+            padding: 20px;
+            min-height: 100vh;
         }
         .container {
             max-width: 500px;
-            margin: 30px auto;
+            margin: 0 auto;
             padding: 30px;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0, 0, 0, 0.6);
             border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
         }
-        button {
+        h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        #progress-container {
+            margin: 25px 0;
+        }
+        #progress-bar {
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        #progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00b09b 0%, #96c93d 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        #share-button {
             background: #25D366;
             color: white;
             border: none;
@@ -35,92 +57,88 @@
             border-radius: 50px;
             cursor: pointer;
             margin: 20px 0;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
+            font-weight: bold;
+            transition: transform 0.2s;
         }
-        #whatsappIcon {
+        #share-button:hover {
+            transform: scale(1.05);
+        }
+        #share-button img {
             width: 24px;
             height: 24px;
         }
-        #progressBar {
-            width: 100%;
-            background: #333;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-        #progress {
-            height: 20px;
-            background: #4CAF50;
-            border-radius: 10px;
-            width: 0%;
-            transition: width 0.5s;
+        .disclaimer {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 30px;
         }
     </style>
 </head>
 <body>
-    <!-- Main Content -->
-    <div class="container" id="sharePage">
-        <h1>🔓 SHARE TO UNLOCK!</h1>
-        <p>Share with <b><span id="remainingShares">20</span> friends</b> to claim:</p>
+    <div class="container">
+        <h1>🔓 UNLOCK YOUR FREE NETFLIX!</h1>
+        <p>Share with <b><span id="shares-remaining">20</span> friends</b> to claim:</p>
         
-        <div id="progressBar">
-            <div id="progress"></div>
+        <div id="progress-container">
+            <div id="progress-bar">
+                <div id="progress"></div>
+            </div>
+            <p><span id="shares-completed">0</span>/20 (<span id="percent-complete">0</span>%) completed</p>
         </div>
         
-        <p id="progressText">0/20 (0%) completed</p>
-        
-        <button onclick="shareOnWhatsApp()">
-            <img id="whatsappIcon" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-            SHARE NOW
+        <button id="share-button" onclick="initiateShare()">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            SHARE ON WHATSAPP
         </button>
+        
+        <p class="disclaimer">*Limited time offer. Requires sharing with friends.</p>
     </div>
 
-    <!-- Popunder Ad (Main Earnings) -->
+    <!-- Adsterra Popunder Ad -->
     <script type='text/javascript' src='//pl27444751.profitableratecpm.com/e1/6d/ca/e16dca977f1a25c8073b2ed705f49b05.js'></script>
 
     <script>
         // Track shares in localStorage
-        let sharesCompleted = localStorage.getItem('sharesCompleted') || 0;
+        let sharesCompleted = localStorage.getItem('netflixShares') ? parseInt(localStorage.getItem('netflixShares')) : 0;
         const totalSharesRequired = 20;
-        const shareMessage = "🎉 Claim your FREE Netflix subscription! 🍿\n\nShare with friends to unlock:\nhttps://livingpeace19.github.io";
-
+        
         // Initialize progress
         updateProgress();
-
-        function shareOnWhatsApp() {
-            // Open WhatsApp share dialog
-            window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
+        
+        function initiateShare() {
+            const shareUrl = window.location.href;
+            const shareText = `🎉 I just got a FREE Netflix subscription! No scam, just share to unlock yours:\n\n${shareUrl}\n\n🔓 Only for first 100 people!`;
             
-            // Count this share (+5 per click)
-            sharesCompleted = Math.min(sharesCompleted + 5, totalSharesRequired);
-            localStorage.setItem('sharesCompleted', sharesCompleted);
+            // Open WhatsApp with share prompt
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank');
             
-            updateProgress();
-            
-            // If completed, redirect to reward
-            if (sharesCompleted >= totalSharesRequired) {
-                setTimeout(() => {
-                    window.location.href = "gotcha.html";
-                }, 1000);
-            }
+            // Verify share after delay
+            setTimeout(() => {
+                // Count as 5 shares (since we can't track actual shares without backend)
+                sharesCompleted = Math.min(sharesCompleted + 5, totalSharesRequired);
+                localStorage.setItem('netflixShares', sharesCompleted);
+                updateProgress();
+                
+                // If completed, redirect to reward
+                if (sharesCompleted >= totalSharesRequired) {
+                    // Trigger Adsterra interstitial before redirect
+                    document.write('<script type="text/javascript" src="//pl27444751.profitableratecpm.com/e1/6d/ca/e16dca977f1a25c8073b2ed705f49b05.js"><\/script>');
+                    setTimeout(() => {
+                        window.location.href = "gotcha.html";
+                    }, 1000);
+                }
+            }, 3000); // 3-second verification window
         }
-
+        
         function updateProgress() {
-            const percent = (sharesCompleted / totalSharesRequired) * 100;
+            const percent = Math.round((sharesCompleted / totalSharesRequired) * 100);
             document.getElementById('progress').style.width = `${percent}%`;
-            document.getElementById('remainingShares').textContent = totalSharesRequired - sharesCompleted;
-            document.getElementById('progressText').textContent = 
-                `${sharesCompleted}/${totalSharesRequired} (${Math.round(percent)}%) completed`;
-        }
-    </script>
-
-    <!-- 404 Error Prevention -->
-    <script>
-        // Force GitHub Pages recognition
-        if(window.location.href.includes('404')) {
-            window.location.href = "https://livingpeace19.github.io/index.html";
+            document.getElementById('shares-completed').textContent = sharesCompleted;
+            document.getElementById('shares-remaining').textContent = totalSharesRequired - sharesCompleted;
+            document.getElementById('percent-complete').textContent = percent;
         }
     </script>
 </body>
